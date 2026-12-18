@@ -3,7 +3,8 @@
 class BlogsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[index show]
 
-  before_action :set_blog, only: %i[show edit update destroy]
+  before_action :set_current_user_blog, only: %i[edit update destroy]
+  before_action :set_blog, only: %i[show]
 
   def index
     @blogs = Blog.search(params[:term]).published.default_order
@@ -42,6 +43,10 @@ class BlogsController < ApplicationController
   end
 
   private
+
+  def set_current_user_blog
+    @blog = Blog.where(user: current_user).find(params[:id])
+  end
 
   def set_blog
     @blog = Blog.find(params[:id])
