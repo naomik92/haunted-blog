@@ -2,6 +2,6 @@
 
 module BlogsHelper
   def format_content(blog)
-    html_escape(blog.content)
+    safe_join(blog.content.split("\n"), tag.br)
   end
 end
